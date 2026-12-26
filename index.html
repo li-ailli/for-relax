@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#321719">
+  <meta name="description" content="翻开一本可以亲手拼贴的无酒精特调手记，收藏果香、气泡与暖灯下的特调灵感。">
+  <link rel="icon" type="image/svg+xml" href="./book.svg">
+  <link rel="stylesheet" href="./src/style.css">
+  <title>明天见 · See You Tomorrow</title>
+</head>
+<body>
+<main id="kitchen" aria-label="明天见 · 立体生活手记" class="lit">
+  <div class="tabletop" aria-hidden="true"><div class="aurora-night"></div><div class="hearth-room"></div><div class="twinkle-field">
+    <i style="--x:7%;--y:24%;--s:13px;--d:0s;--t:3.8s"></i><i style="--x:19%;--y:13%;--s:9px;--d:-1.7s;--t:4.6s"></i>
+    <i style="--x:34%;--y:31%;--s:12px;--d:-2.4s;--t:5.1s"></i><i style="--x:47%;--y:9%;--s:8px;--d:-.8s;--t:3.3s"></i>
+    <i style="--x:62%;--y:19%;--s:14px;--d:-3.1s;--t:4.2s"></i><i style="--x:78%;--y:10%;--s:10px;--d:-1.2s;--t:5.4s"></i>
+    <i style="--x:91%;--y:29%;--s:12px;--d:-2.8s;--t:3.9s"></i><i style="--x:96%;--y:57%;--s:9px;--d:-.4s;--t:4.8s"></i>
+    <i style="--x:11%;--y:63%;--s:10px;--d:-2s;--t:4.5s"></i><i style="--x:26%;--y:82%;--s:13px;--d:-3.5s;--t:5.2s"></i>
+    <i style="--x:49%;--y:91%;--s:9px;--d:-1.4s;--t:3.7s"></i><i style="--x:70%;--y:82%;--s:12px;--d:-2.2s;--t:4.9s"></i>
+    <i style="--x:86%;--y:73%;--s:14px;--d:-.9s;--t:4.1s"></i>
+  </div><canvas id="weather"></canvas></div>
+  <canvas id="stage" tabindex="0" aria-label="三维调饮手记，可拖动封面和书页，也可使用左右方向键翻页。"></canvas>
+  <div class="gold-motes" aria-hidden="true">
+    <i style="--x:12%;--y:88%;--s:5px;--d:0s;--t:13s"></i><i style="--x:24%;--y:92%;--s:4px;--d:-3s;--t:16s"></i>
+    <i style="--x:37%;--y:84%;--s:6px;--d:-7s;--t:15s"></i><i style="--x:51%;--y:95%;--s:4px;--d:-2s;--t:18s"></i>
+    <i style="--x:64%;--y:87%;--s:5px;--d:-9s;--t:14s"></i><i style="--x:76%;--y:93%;--s:6px;--d:-5s;--t:17s"></i>
+    <i style="--x:88%;--y:82%;--s:4px;--d:-11s;--t:15s"></i><i style="--x:18%;--y:72%;--s:4px;--d:-6s;--t:19s"></i>
+    <i style="--x:44%;--y:76%;--s:5px;--d:-12s;--t:16s"></i><i style="--x:69%;--y:71%;--s:4px;--d:-4s;--t:20s"></i>
+    <i style="--x:93%;--y:67%;--s:5px;--d:-8s;--t:17s"></i><i style="--x:8%;--y:61%;--s:4px;--d:-1s;--t:18s"></i>
+  </div>
+  <header class="masthead">
+    <div class="signature"><canvas class="botanical" width="130" height="110" aria-hidden="true"></canvas><span>明天见</span></div>
+    <div class="header-actions">
+      <button id="lights" class="light-control" aria-label="暖灯已点亮，切换到夜间模式" title="暖灯 · 点击切换夜间模式" aria-pressed="true"><i data-icon="spark" aria-hidden="true"></i><span>灯光</span></button>
+      <span class="separator"></span>
+      <button id="contents-button" aria-expanded="false" aria-controls="contents"><i data-icon="list" aria-hidden="true"></i><span>目录</span></button>
+    </div>
+  </header>
+  <section id="intro" aria-label="封面">
+    <div class="date-line"><span></span> SEE YOU TOMORROW</div>
+    <h1><span>明天</span><em>见</em></h1>
+   <p>把今天的故事留在这里，明天再见。</p>
+   <p class="update-line">后续会定期更新新的配方</p>
+    <button class="open-book" id="open-book">翻开手记 <i data-icon="arrow"></i></button>
+  </section>
+  <aside id="contents" class="popover" aria-label="日期目录" hidden>
+    <div class="popover-title"><span>明天见目录<em class="update-badge">配方持续更新</em></span><button aria-label="收起目录" data-dismiss="contents"><i data-icon="x"></i></button></div>
+    <div id="chapter-list"></div>
+  </aside>
+  <div id="reading" hidden><span id="reading-day"></span><span id="reading-name"></span><button id="inspect" aria-label="放大查看本页纪念物" title="放大查看本页纪念物"><i data-icon="inspect"></i></button></div>
+  <div id="desk-footer">
+    <nav id="dates" aria-label="按日期翻页"></nav>
+    <p id="hint" aria-live="polite">拖动封面翻开手记</p>
+    <nav id="modes" aria-label="手记工具">
+      <button data-action="turn" aria-pressed="true" title="翻页"><i data-icon="book"></i><span>翻页</span></button>
+      <button data-action="stick" aria-pressed="false" title="拼贴"><i data-icon="scrap"></i><span>拼贴</span></button>
+      <button data-action="orbit" aria-pressed="false" title="环视"><i data-icon="orbit"></i><span>环视</span></button>
+      <span class="separator"></span>
+      <button data-action="fan" aria-pressed="false" title="扇展"><i data-icon="fan"></i><span>扇展</span></button>
+      <button id="view-menu" aria-label="更多视图工具" aria-expanded="false" aria-controls="view-options" title="更多视图工具"><i data-icon="more"></i></button>
+    </nav>
+  </div>
+  <aside id="view-options" class="popover" aria-label="视图工具" hidden>
+    <div class="zoom-row"><span>缩放</span><button data-action="out" aria-label="缩小视图">−</button><output id="zoom-value">100%</output><button data-action="in" aria-label="放大视图">+</button></div>
+    <button data-action="motion" aria-pressed="true"><i data-icon="spark"></i><span>暂停动态特效</span></button>
+    <button data-action="front"><i data-icon="front"></i>回到正面</button>
+    <button data-action="close"><i data-icon="closebook"></i>合上手记</button>
+  </aside>
+  <section id="tray" aria-label="调饮素材盒" hidden>
+    <div id="categories" aria-label="筛选素材与编辑"></div>
+    <div id="scraps" aria-label="可用的剪贴素材"></div>
+  </section>
+  <input id="upload" type="file" accept="image/*" multiple hidden>
+  <div id="edits" role="group" aria-label="编辑选中的纸片" hidden>
+    <button data-edit="ccw" title="向左旋转" aria-label="向左旋转"><i data-icon="ccw"></i></button><button data-edit="cw" title="向右旋转" aria-label="向右旋转"><i data-icon="cw"></i></button>
+    <button data-edit="smaller">缩小</button><button data-edit="larger">放大</button>
+    <button data-edit="forward">上移</button><button data-edit="backward">下移</button>
+    <button data-edit="remove" class="remove">取下</button>
+  </div>
+  <dialog id="note-dialog" aria-labelledby="note-title">
+    <form id="note-form">
+      <div class="popover-title"><h2 id="note-title">写张便笺</h2><button type="button" aria-label="收起便笺" id="cancel-note"><i data-icon="x"></i></button></div>
+      <div class="note-sheet"><time id="note-date"></time><textarea id="note-text" required maxlength="80" rows="4" aria-label="便笺内容" placeholder="今天想留在手记里的一件小事…"></textarea></div>
+      <div class="note-foot"><div id="paper-colors" aria-label="便笺纸色"></div><button type="submit" class="note-submit">贴到书页 <i data-icon="arrow"></i></button></div>
+    </form>
+  </dialog>
+  <p id="status" role="status">正在摊开书桌…</p>
+</main>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
+
+

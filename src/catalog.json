@@ -1,0 +1,106 @@
+{
+  "faces": [
+    [
+      ["Wool tartan swatch", 0.065, 1.29, 0.27, -8],
+      ["Frosted window", 0.398, 0.642, 0.557, 4.5],
+      ["Butter masking tape", 0.381, 0.343, 0.218, 7.0],
+      ["Knitted mittens", 0.76, 0.759, 0.277, -12],
+      ["Robin postage", 0.802, 0.221, 0.129, -8]
+    ],
+    [
+      ["Ornament inventory", 0.423, 0.612, 0.578, -3.4],
+      ["Rose glass bauble", 0.789, 0.566, 0.254, 13.2],
+      ["Velvet bow", 0.738, 0.903, 0.282, 9.2],
+      ["Cranberry gingham", 0.376, 0.33, 0.271, -6.5],
+      ["With love tag", 0.348, 0.947, 0.278, 6.1]
+    ],
+    [
+      ["Tree market", 0.466, 0.573, 0.729, -3.6],
+      ["Pine plaid tape", 0.258, 0.273, 0.214, 18.5],
+      ["Butter masking tape", 0.757, 0.287, 0.204, -15.3],
+      ["Market gate ticket", 0.69, 0.876, 0.45, 7.3]
+    ],
+    [
+      ["Fir tree receipt", 0.339, 0.617, 0.37, 3.9],
+      ["Pressed fir sprig", 0.722, 0.575, 0.43, -16],
+      ["Butter masking tape", 0.768, 0.713, 0.208, 19.5],
+      ["Homeward tram ticket", 0.424, 1.072, 0.516, -3.7],
+      ["Fir postage", 0.859, 1.083, 0.13, 7]
+    ],
+    [
+      ["Wrapping table", 0.434, 0.622, 0.592, 3.25],
+      ["Cranberry gingham", 0.217, 0.357, 0.197, 18.0],
+      ["Wool tartan swatch", 0.741, 0.879, 0.258, -8.7],
+      ["Ivory eyelet lace", 0.719, 0.958, 0.298, -8.7],
+      ["Gilded star washi", 0.743, 0.789, 0.172, 4.2]
+    ],
+    [
+      ["Peppermint wrapping paper", 0.298, 0.59, 0.39, -12],
+      ["Twine parcel", 0.515, 0.469, 0.736, 2.2],
+      ["Gift tag for Nell", 0.767, 0.52, 0.307, -11.4],
+      ["Folding diagram", 0.493, 1.037, 0.665, -3.1],
+      ["Pink snow washi", 0.252, 0.875, 0.192, 10.0]
+    ],
+    [
+      ["Christmas Eve supper", 0.426, 0.62, 0.589, -3.7],
+      ["Gilded star washi", 0.381, 0.356, 0.239, -7.3],
+      ["Supper menu", 0.694, 1.012, 0.433, 5.6],
+      ["Dried orange wheel", 0.769, 0.681, 0.229, 4.2],
+      ["Table place card", 0.29, 1.221, 0.264, -2.5]
+    ],
+    [
+      ["The tree at night", 0.394, 0.566, 0.488, 5.8],
+      ["Pink snow washi", 0.359, 0.321, 0.187, 1.8],
+      ["Snow rose postcard", 0.704, 0.795, 0.421, -7.2],
+      ["Brass sleigh bells", 0.313, 0.958, 0.202, -12],
+      ["Midnight postage", 0.824, 0.31, 0.133, -4.5]
+    ],
+    [
+      ["Christmas morning", 0.413, 0.616, 0.544, 3.3],
+      ["Butter masking tape", 0.396, 0.333, 0.197, 7.4],
+      ["Gingerbread friend", 0.746, 0.814, 0.213, -12.0],
+      ["Christmas negatives", 0.739, 1.223, 0.4, -4.6]
+    ],
+    [
+      ["Sealed pine envelope", 0.539, 0.954, 0.788, 1.8],
+      ["Letter to next December", 0.521, 0.543, 0.706, -4.1],
+      ["Robin postage", 0.843, 0.349, 0.144, -7.6],
+      ["Candy cane", 0.821, 1.036, 0.171, -16],
+      ["Cranberry gingham", 0.316, 0.294, 0.189, 10.2]
+    ],
+    [
+      ["Glass studio", 0.44, 0.625, 0.647, -4.1],
+      ["Pink snow washi", 0.24, 0.323, 0.21, 18],
+      ["Glass studio claim", 0.65, 1.033, 0.484, 6.5],
+      ["Gilded star washi", 0.745, 0.404, 0.18, -14]
+    ],
+    [
+      ["Enamel recipe", 0.451, 0.55, 0.594, 3.4],
+      ["Mercury ornament", 0.715, 0.692, 0.37, -5],
+      ["Pigment strip", 0.455, 1.052, 0.562, -4.8],
+      ["Velvet bow", 0.239, 0.865, 0.204, 13]
+    ],
+    [
+      ["Snow train window", 0.472, 0.642, 0.73, 2.6],
+      ["Pine plaid tape", 0.245, 0.339, 0.206, 13.5],
+      ["Night train ticket", 0.539, 1.057, 0.668, -4.5]
+    ],
+    [
+      ["Railway map", 0.533, 0.537, 0.801, -2.1],
+      ["Platform clock", 0.747, 0.969, 0.256, -6],
+      ["Frosted timetable", 0.363, 0.975, 0.471, 4.3],
+      ["Midnight postage", 0.838, 0.288, 0.121, 7]
+    ],
+    [
+      ["Evening post", 0.457, 0.618, 0.646, -3.6],
+      ["Butter masking tape", 0.31, 0.281, 0.24, 14],
+      ["Winter postage", 0.786, 0.375, 0.159, -9],
+      ["Postal counterfoil", 0.566, 1.066, 0.61, 4.0]
+    ],
+    [
+      ["Winter airmail", 0.52, 0.735, 0.758, -4.1],
+      ["Post office seals", 0.338, 1.135, 0.437, 5.5],
+      ["Pressed fir sprig", 0.826, 1.062, 0.204, -17]
+    ]
+  ]
+}

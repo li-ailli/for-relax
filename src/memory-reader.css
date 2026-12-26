@@ -1,0 +1,104 @@
+.memory-reader{
+  --mr-ink:#33463b;--mr-berry:#903e46;
+  width:100vw;max-width:100%;height:100dvh;max-height:100dvh;margin:0;
+  color:#fff1d9;border:0;padding:0;background:transparent;overflow:hidden;
+}
+.memory-reader[open]{display:grid;place-items:center}
+.memory-reader::backdrop{background:rgb(23 15 17 / 73%);backdrop-filter:blur(6px)}
+.memory-reader-panel{
+  width:min(680px,calc(100% - 36px));
+  display:grid;justify-items:center;gap:clamp(11px,1.8vh,20px);
+  padding:6px 0;pointer-events:auto;
+}
+.memory-reader-header{text-align:center}
+.memory-reader-date{
+  display:block;color:#ebcc98;font:500 11px/1.4 var(--sans,system-ui);
+  letter-spacing:.2em;font-variant-numeric:tabular-nums;
+}
+.memory-reader-title{
+  margin:4px 0 0;font:500 clamp(19px,2.2vw,29px)/1.45 var(--song,serif);
+  color:#fff3df;letter-spacing:.10em;
+}
+.memory-reader-frame{
+  --mr-usable:calc(100dvh - 167px);
+  width:min(100%,var(--mr-width),calc(var(--mr-usable) * var(--mr-ratio)));
+  aspect-ratio:var(--mr-ratio);perspective:1500px;
+  filter:drop-shadow(5px 12px 12px #130a0ba1);transform:rotate(-1deg);
+}
+.memory-reader-card{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .56s cubic-bezier(.26,.72,.22,1)}
+.memory-reader-frame[data-reverse=true] .memory-reader-card{transform:rotateY(180deg)}
+.memory-reader-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.memory-reader-front{display:grid;place-items:center;transform:translateZ(1px)}
+.memory-reader-film{position:absolute;object-fit:cover;pointer-events:none}
+.memory-reader-cat{position:absolute;width:61%;height:auto;left:28%;top:22%;transform-origin:50% 87%;pointer-events:none;filter:drop-shadow(3px 6px 3px #462b254d);animation:peek-from-print 7.8s ease-in-out infinite;animation-delay:-2.7s}
+@keyframes peek-from-print{0%,12%,96%,100%{transform:translate(-15%,-9%) rotate(-4deg) scale(.60)}42%,62%{transform:translate(26%,32%) rotate(7deg) scale(1)}52%{transform:translate(24%,29%) rotate(4deg) scale(.98)}}
+@media(prefers-reduced-motion:reduce){.memory-reader-cat{transform:translate(11%,12%) rotate(4deg) scale(.82)}}
+.memory-reader-print{width:100%;height:100%;display:block;object-fit:contain}
+.memory-reader-back{
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;isolation:isolate;
+  overflow:auto;overscroll-behavior:contain;color-scheme:light;color:var(--mr-ink);
+  border:1px solid #c9b99b;border-radius:2px;
+  padding:clamp(19px,4.1vmin,46px);
+  transform:rotateY(180deg) translateZ(1px);
+  background-color:#f1e5ca;
+  background-image:radial-gradient(ellipse at 8% 7%,#fffae8bb,transparent 69%),repeating-linear-gradient(7deg,#93724b08 0 1px,transparent 1px 4px),linear-gradient(130deg,#f5e8cd 6%,#f4e8cf 70%,#e2ccb0);
+  scrollbar-width:thin;scrollbar-color:#bc9f79 #f3e8d0;user-select:text;
+}
+.memory-reader-back:before{
+  content:'';position:absolute;z-index:-1;inset:12px;pointer-events:none;
+  border:1px solid #a2814945;border-radius:1px;
+}
+.memory-reader-mark{
+  align-self:flex-end;display:grid;justify-items:center;place-content:center;flex:none;
+  width:clamp(39px,6.5vmin,65px);aspect-ratio:1;margin-bottom:clamp(9px,2vh,24px);
+  border:1.5px solid #9c6253;outline:1px dashed #9c625396;outline-offset:-4px;
+  transform:rotate(6deg);border-radius:50%;color:#98534b;
+}
+.memory-reader-mark-month{font:600 8px/1.25 system-ui;letter-spacing:.18em;margin-left:.2em}
+.memory-reader-mark strong{font:500 clamp(17px,2.7vmin,27px)/1 var(--serif,Georgia)}
+.memory-reader-writing{width:100%;font:500 clamp(15px,2.15vmin,22px)/1.9 var(--song,serif);letter-spacing:.045em}
+.memory-reader-writing p{margin:0}
+.memory-reader-inscription{
+  margin-top:clamp(10px,2.5vh,28px)!important;padding-top:8px;
+  border-top:1px solid #b594674f;color:#9a6850;
+  font:italic 500 clamp(16px,2.8vmin,30px)/1.15 var(--serif,Georgia);letter-spacing:0;
+}
+.memory-reader-actions{display:flex;align-items:center;justify-content:center;gap:10px}
+.memory-reader-actions button{
+  padding:0 19px;min-height:40px;min-width:84px;border-radius:99px;
+  font:500 13px/1.35 var(--sans,system-ui);letter-spacing:.08em;transition:background .18s;
+}
+.memory-reader-flip{background:#efdab5;color:#442b29;border:1px solid #efdab5}
+.memory-reader-next{border:1px solid #d2ba9569;color:#f3dfc3}.memory-reader-next:hover{background:#56443b}
+@media(max-width:390px){.memory-reader-actions{gap:6px}.memory-reader-actions button{padding:0 12px;min-width:70px}}
+.memory-reader-flip:hover{background:#ffebc8}.memory-reader-return{color:#f3e1c9;border:1px solid #d4b8999c;background:#33232799}
+.memory-reader-return:hover{background:#51403c}.memory-reader button:focus-visible{outline:2px solid #ffeea6;outline-offset:3px}
+.memory-reader[data-kind=letter] .memory-reader-frame{--mr-ratio:1.42!important;--mr-width:530px!important}
+.memory-reader[data-kind=letter] .memory-reader-back{justify-content:flex-start;padding-top:clamp(18px,3vmin,30px)}
+.memory-reader[data-kind=letter] .memory-reader-mark{position:absolute;right:22px;top:17px;width:39px}
+.memory-reader[data-kind=letter] .memory-reader-mark strong{font-size:17px}
+.memory-reader[data-kind=letter] .memory-reader-writing{font-size:clamp(14px,1.95vmin,19px);line-height:1.8}
+.memory-reader[data-kind=letter] .memory-reader-writing p+p{margin-top:.65em}
+.memory-reader-salutation,.memory-reader-signature{color:var(--mr-berry)}
+.memory-reader-signature{text-align:right}
+@media(max-width:520px){
+  .memory-reader-panel{width:calc(100% - 28px)}
+  .memory-reader[data-kind=letter] .memory-reader-frame{--mr-ratio:.99!important}
+  .memory-reader[data-kind=letter] .memory-reader-back{padding:25px 23px}
+}
+@media(max-width:360px) and (min-height:500px){
+  .memory-reader[data-kind=letter] .memory-reader-frame{--mr-ratio:.93!important}
+}
+@media(max-height:520px) and (min-aspect-ratio:1/1){
+  .memory-reader-panel{grid-template-columns:minmax(190px,1fr) max-content;grid-template-rows:1fr 1fr;gap:9px 24px;width:min(720px,calc(100% - 28px))}
+  .memory-reader-frame{--mr-usable:calc(100dvh - 32px);grid-column:1;grid-row:1 / 3;justify-self:end}
+  .memory-reader-header,.memory-reader-actions{grid-column:2}
+  .memory-reader-header{grid-row:1;align-self:end}.memory-reader-actions{grid-row:2;align-self:start;margin-top:10px;gap:6px}
+  .memory-reader-title{font-size:18px}.memory-reader-actions button{min-width:66px;padding:0 10px;min-height:34px}
+  .memory-reader-back{padding:16px 23px}.memory-reader-mark{width:34px;min-height:34px;margin-bottom:7px}
+  .memory-reader-writing{font-size:14px;line-height:1.65}
+}
+@media(prefers-reduced-motion:reduce){.memory-reader-card{transition:none}}
+.memory-reader[data-kind=card] .memory-reader-back{justify-content:flex-start}
+.memory-reader[data-kind=card] .memory-reader-writing{font-size:clamp(14px,1.8vmin,19px);line-height:1.65}
+.memory-reader-recipe-title{margin:12px 0 3px;color:#944449;font-size:1em}
