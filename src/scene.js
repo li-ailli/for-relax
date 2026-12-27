@@ -14,18 +14,21 @@ import {makeGoldFlecks} from './gold-flecks.js';
 // As new recipes add sheets, tabs flow from the top edge to the fore-edge, then the
 // bottom edge, tightening spacing only as far as needed to stay clear of each other.
 const tabCount=chapters.length-1;
-const topTabs=Math.min(8,tabCount);
-const rightTabs=Math.min(16,Math.max(0,tabCount-topTabs));
+const topTabs=Math.min(10,tabCount);
+// Prefer the fore-edge: 23 slim tabs fit there, so the bottom row only appears
+// if the journal grows beyond 33 chapters.
+const rightTabs=Math.min(23,Math.max(0,tabCount-topTabs));
 const bottomTabs=Math.max(0,tabCount-topTabs-rightTabs);
 const rightPitch=rightTabs>1?Math.min(.078,1.135/(rightTabs-1)):.078;
 const rightH=Math.min(.068,rightPitch*.86);
+const rightW=rightH*320/228;
 const bottomPitch=bottomTabs>1?Math.min(.105,.78/(bottomTabs-1)):.105;
 const bottomStart=(.996-((bottomTabs-1)*bottomPitch+.088))/2+.044;
 const tabBounds=i=>i<=topTabs?
-  {x:.135+(i-1)*.105,y:.697,w:.088,h:.082,edge:false,bottom:false}:
+  {x:.135+(i-1)*.086,y:.697,w:.072,h:.068,edge:false,bottom:false}:
   i<=topTabs+rightTabs?
-  {x:1.052,y:.575-(i-topTabs-1)*rightPitch,w:.088,h:rightH,edge:true,bottom:false}:
-  {x:bottomStart+(i-topTabs-rightTabs-1)*bottomPitch,y:-.697,w:.088,h:.082,edge:false,bottom:true};
+  {x:1.052,y:.575-(i-topTabs-1)*rightPitch,w:rightW,h:rightH,edge:true,bottom:false}:
+  {x:bottomStart+(i-topTabs-rightTabs-1)*bottomPitch,y:-.697,w:.072,h:.068,edge:false,bottom:true};
 const temp=new T.Vector3();
 function paperEdgeMaterial(){
   const c=canvas(32,256),g=c.getContext('2d');

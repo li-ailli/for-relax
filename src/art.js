@@ -132,7 +132,7 @@ export function tabArt(i,side=1,edge=false,bottom=false){
   }
   g.strokeStyle='#fff5df8a';g.lineWidth=5;g.stroke(shape);g.textAlign='center';g.textBaseline='middle';
   const number=i===0?0:2*i-(side===1?1:0);
-  g.fillStyle=inks[i%inks.length];g.font='700 96px "EB Garamond"';g.fillText(tabLabel(number),edge?180:160,edge?114:bottom?141:87);
+  g.fillStyle=inks[i%inks.length];g.font=('700 '+(edge?118:96)+'px "EB Garamond"');g.fillText(tabLabel(number),edge?180:160,edge?114:bottom?141:87);
   if(!edge){
     const y=bottom?146:82;
     g.strokeStyle=inks[i%inks.length];g.globalAlpha=.42;g.lineWidth=2;g.beginPath();g.moveTo(50,y);g.lineTo(78,y);g.moveTo(242,y);g.lineTo(270,y);g.stroke();

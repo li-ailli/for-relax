@@ -27,8 +27,13 @@ export function hingeX(i,p){
 export function heightAtHinge(i,p){
   if(i===0)return .052+.032*Math.cos(Math.PI*p);
   if(i===backSheet)return -.006;
-  // Rotate each layer's offset with the stack so simultaneous turns remain separated.
-  return .052+.004*p+stackOffset(i)*Math.cos(Math.PI*p);
+  // Right stack (closed leaf) keeps its original gentle slope; once a leaf has
+  // turned left it must rest ABOVE the thick cover board's inner lining (~.032),
+  // and the stack grows upward in turn order so later pages sit on earlier ones.
+  const e=smooth(p);
+  const right=.052+stackOffset(i);
+  const left=.036+(i-1)*.0023;
+  return right+(left-right)*e+.010*Math.sin(Math.PI*p);
 }
 export class Curves {
   constructor(){
