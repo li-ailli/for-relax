@@ -12,17 +12,21 @@ const liquorSlugs={5:'bourbon-old-fashioned',14:'gin-and-tonic',16:'aperol-sprit
   18:'mimosa',20:'screwdriver',21:'white-russian',22:'gin-fizz',23:'tom-collins-2',
   24:'tequila-sunrise',25:'paloma',27:'french-75-2',28:'godfather',30:'penicillin',
   31:'the-last-word',32:'the-paper-plane',34:'blue-hawaii',35:'pimms-cup',36:'pink-lady',37:'grasshopper'};
+const ibaNewSlugs={38:'black-russian',39:'cuba-libre',40:'sea-breeze',43:'hanky-panky',
+  44:'clover-club',49:'champagne-cocktail',51:'sazerac',52:'vieux-carre',
+  53:'corpse-reviver-2',55:'mary-pickford',56:'hemingway-special'};
 function referenceFor(number){
   if(number===7)return 'https://polmoswarszawa.pl/strona/index.php/produkty/spirytusy';
   if(number===36)return 'https://www.liquor.com/pink-lady-cocktail-recipe-5217012';
   if(ibaSlugs[number])return 'https://iba-world.com/iba-cocktail/'+ibaSlugs[number]+'/';
+  if(ibaNewSlugs[number])return 'https://iba-world.com/iba-cocktail/'+ibaNewSlugs[number]+'/';
   if(liquorSlugs[number])return 'https://www.liquor.com/recipes/'+liquorSlugs[number]+'/';
   return null;
 }
 export const cocktailCards=data.map(([number,title,english,note],i)=>({
   number,name:legacy[i]??'cocktail-'+String(number).padStart(2,'0'),
   reading:{day:number,title,caption:english,note,card:true,recipe:recipes[number],
-    url:referenceFor(number),reference:number===7?'参考 · Polmos':ibaSlugs[number]?'参考 · IBA':'参考 · Liquor.com'}
+    url:referenceFor(number),reference:number===7?'参考 · Polmos':(ibaSlugs[number]||ibaNewSlugs[number])?'参考 · IBA':liquorSlugs[number]?'参考 · Liquor.com':''}
 }));
 export const cocktailByName=new Map(cocktailCards.map(c=>[c.name,c]));
 

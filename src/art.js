@@ -17,7 +17,7 @@ export const sources=new Map();
 
 export function defaults(){
   return faceOrder.map((sourceFace,face)=>{
-    if(sourceFace<2||sourceFace>=36)return [];
+    if(sourceFace<2||sourceFace>=2+cocktailCards.length)return [];
     const card=cocktailCards[sourceFace-2],left=face%2?.034:-1.03;
     const n=sourceFace-2,style=(n*7+Math.floor(n/3))%5,tone=(n*11+1)%3;
     const rows=[];
@@ -119,9 +119,11 @@ export function pageArt(art,face,rows,previous){
   if(previous){previous.needsUpdate=true;return previous}
   return texture(c);
 }
-export function tabArt(i,side=1,edge=false){
+export function tabArt(i,side=1,edge=false,bottom=false){
   const c=canvas(320,228),g=c.getContext('2d');
-  const shape=new Path2D(edge?'M0 0 L245 8 Q309 12 313 52 L320 114 L313 176 Q309 216 245 220 L0 228 Z':'M0 228 Q12 202 16 74 Q18 13 68 10 Q160 5 252 10 Q302 13 304 74 Q308 202 320 228 Z');
+  const shape=new Path2D(edge?'M0 0 L245 8 Q309 12 313 52 L320 114 L313 176 Q309 216 245 220 L0 228 Z':
+    bottom?'M0 0 Q12 26 16 154 Q18 215 68 218 Q160 223 252 218 Q302 215 304 154 Q308 26 320 0 Z':
+    'M0 228 Q12 202 16 74 Q18 13 68 10 Q160 5 252 10 Q302 13 304 74 Q308 202 320 228 Z');
   const papers=['#61283a','#e8d6b6','#b9787c','#61766d','#d4ad77','#49303e','#d6b7a2','#6f3546','#e4d1af'];
   const inks=['#fff0d0','#563e32','#442636','#fff0d0','#493632','#f5ddb0','#59362f','#fff0d0','#493632'];
   g.save();g.clip(shape);g.fillStyle=papers[i%papers.length];g.fillRect(0,0,320,228);
@@ -130,9 +132,10 @@ export function tabArt(i,side=1,edge=false){
   }
   g.strokeStyle='#fff5df8a';g.lineWidth=5;g.stroke(shape);g.textAlign='center';g.textBaseline='middle';
   const number=i===0?0:2*i-(side===1?1:0);
-  g.fillStyle=inks[i%inks.length];g.font='700 96px "EB Garamond"';g.fillText(tabLabel(number),edge?180:160,edge?114:87);
+  g.fillStyle=inks[i%inks.length];g.font='700 96px "EB Garamond"';g.fillText(tabLabel(number),edge?180:160,edge?114:bottom?141:87);
   if(!edge){
-    g.strokeStyle=inks[i%inks.length];g.globalAlpha=.42;g.lineWidth=2;g.beginPath();g.moveTo(50,82);g.lineTo(78,82);g.moveTo(242,82);g.lineTo(270,82);g.stroke();
+    const y=bottom?146:82;
+    g.strokeStyle=inks[i%inks.length];g.globalAlpha=.42;g.lineWidth=2;g.beginPath();g.moveTo(50,y);g.lineTo(78,y);g.moveTo(242,y);g.lineTo(270,y);g.stroke();
   }
   g.restore();return texture(c);
 }

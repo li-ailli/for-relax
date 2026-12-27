@@ -17,7 +17,7 @@ function paragraph(g,text,x,y,maxWidth,font,color,lineHeight){
 }
 export function drawPageCopy(g,index){
   if(index===0||index===1){drawDrinkReference(g,index);return}
-  if(index>=36){
+  if(index>=2+cards.length){
     write(g,'名字：',96,145,'500 46px "KaiTi", "Microsoft YaHei", serif','#654334');
     write(g,String(index+1).padStart(2,'0'),910,1306,'700 38px Georgia, serif','#98703b','right');
     return;

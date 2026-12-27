@@ -9,11 +9,23 @@ import {sources,pageArt,tabArt,canvas,texture} from './art.js';
 import {makeHardware} from './hardware.js';
 import {makeGoldFlecks} from './gold-flecks.js';
 
-// Index tabs protrude past the paper edge (top .678, right 1.03) with a
-// .022 anchor tucked under the page so they stay visibly attached and clickable.
-const tabBounds=i=>i<=8?
-  {x:.135+(i-1)*.105,y:.697,w:.088,h:.082,edge:false}:
-  {x:1.052,y:.575-(i-9)*.078,w:.088,h:.068,edge:true};
+// Index tabs protrude past the paper edge (top .697, right 1.052, bottom -.697)
+// with a .022 anchor tucked under the page so they stay visibly attached and clickable.
+// As new recipes add sheets, tabs flow from the top edge to the fore-edge, then the
+// bottom edge, tightening spacing only as far as needed to stay clear of each other.
+const tabCount=chapters.length-1;
+const topTabs=Math.min(8,tabCount);
+const rightTabs=Math.min(16,Math.max(0,tabCount-topTabs));
+const bottomTabs=Math.max(0,tabCount-topTabs-rightTabs);
+const rightPitch=rightTabs>1?Math.min(.078,1.135/(rightTabs-1)):.078;
+const rightH=Math.min(.068,rightPitch*.86);
+const bottomPitch=bottomTabs>1?Math.min(.105,.78/(bottomTabs-1)):.105;
+const bottomStart=(.996-((bottomTabs-1)*bottomPitch+.088))/2+.044;
+const tabBounds=i=>i<=topTabs?
+  {x:.135+(i-1)*.105,y:.697,w:.088,h:.082,edge:false,bottom:false}:
+  i<=topTabs+rightTabs?
+  {x:1.052,y:.575-(i-topTabs-1)*rightPitch,w:.088,h:rightH,edge:true,bottom:false}:
+  {x:bottomStart+(i-topTabs-rightTabs-1)*bottomPitch,y:-.697,w:.088,h:.082,edge:false,bottom:true};
 const temp=new T.Vector3();
 function paperEdgeMaterial(){
   const c=canvas(32,256),g=c.getContext('2d');
@@ -134,7 +146,7 @@ export class KitchenScene{
   makeTab(i){
     const sheet=i;
     for(const side of [1,-1]){
-      const box=tabBounds(i),map=tabArt(i,side,box.edge);
+      const box=tabBounds(i),map=tabArt(i,side,box.edge,box.bottom);
       const m=new T.MeshStandardMaterial({map,roughness:.80,alphaTest:.30,alphaToCoverage:true,envMapIntensity:.22});
       const z=side*(sheet===0?.015:.0065);
       const o=this.bentMesh(sheetGeometry(box.x,box.y,box.w,box.h,0,z,side,10),m,sheet);
