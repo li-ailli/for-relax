@@ -32,6 +32,8 @@
   <header class="masthead">
     <div class="signature"><canvas class="botanical" width="130" height="110" aria-hidden="true"></canvas><span>明天见</span></div>
     <div class="header-actions">
+      <button id="lucky-button" aria-expanded="false" aria-controls="lucky-draw" title="抽一杯今日幸运酒"><i data-icon="dice" aria-hidden="true"></i><span>幸运酒</span></button>
+      <span class="separator"></span>
       <button id="lights" class="light-control" aria-label="暖灯已点亮，切换到夜间模式" title="暖灯 · 点击切换夜间模式" aria-pressed="true"><i data-icon="spark" aria-hidden="true"></i><span>灯光</span></button>
       <span class="separator"></span>
       <button id="contents-button" aria-expanded="false" aria-controls="contents"><i data-icon="list" aria-hidden="true"></i><span>目录</span></button>
@@ -44,6 +46,19 @@
    <p class="update-line">后续会定期更新新的配方</p>
     <button class="open-book" id="open-book">翻开手记 <i data-icon="arrow"></i></button>
   </section>
+  <aside id="lucky-draw" class="popover" aria-label="今日幸运酒" hidden>
+    <div class="popover-title"><span>今日幸运酒<em class="lucky-date" id="lucky-date"></em></span><button aria-label="收起幸运酒" data-dismiss="lucky-draw"><i data-icon="x"></i></button></div>
+    <div class="lucky-stage" id="lucky-stage">
+      <span class="lucky-no" id="lucky-no">No.00</span>
+      <strong class="lucky-name" id="lucky-name">明天见</strong>
+      <em class="lucky-en" id="lucky-en">Tomorrow</em>
+      <p class="lucky-note" id="lucky-note"></p>
+    </div>
+    <div class="lucky-actions">
+      <button id="lucky-open">翻到这一页 <i data-icon="arrow"></i></button>
+      <button id="lucky-again">换一杯</button>
+    </div>
+  </aside>
   <aside id="contents" class="popover" aria-label="日期目录" hidden>
     <div class="popover-title"><span>明天见目录<em class="update-badge">配方持续更新</em></span><button aria-label="收起目录" data-dismiss="contents"><i data-icon="x"></i></button></div>
     <div id="chapter-list"></div>

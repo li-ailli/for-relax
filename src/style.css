@@ -163,3 +163,30 @@ textarea{border:0;border-radius:0;display:block;width:100%;background:repeating-
 .motion-running .gold-motes i{animation-play-state:running}
 @keyframes mote-rise{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}14%{opacity:.62}78%{opacity:.42}100%{transform:translate3d(18px,-68vh,0) scale(1.25);opacity:0}}
 @media(prefers-reduced-motion:reduce){:root:not(.motion-running) .gold-motes i{animation:none;opacity:.32}}
+
+/* Today's lucky pour */
+#lucky-button i{color:#ffd68e;filter:drop-shadow(0 0 3px #efbd6577)}
+#lucky-draw{top:calc(max(16px,2.5vh) + 53px);right:var(--page-pad);width:min(296px,calc(100% - 28px))}
+.lucky-date{font:italic 500 12px/1 var(--serif);font-style:italic;letter-spacing:.1em;color:var(--gold);margin-left:10px}
+.lucky-stage{position:relative;margin:12px 0 10px;padding:17px 16px 14px;text-align:center;border-radius:8px;border:1px solid #e2bf8a5c;background:radial-gradient(120% 100% at 8% 0%,#6a2f3a55,transparent 62%),linear-gradient(158deg,#3a1d22,#261317);box-shadow:inset 0 0 0 3px #2c1b1e,inset 0 0 0 4px #d9b78238,0 8px 22px #11070a55;overflow:hidden}
+.lucky-stage::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 36%,#ffe9b526 49%,transparent 62%);background-size:240% 100%;background-position:150% 0;animation:brass-sheen 6s ease-in-out infinite;animation-play-state:paused;pointer-events:none}
+.motion-running .lucky-stage::before{animation-play-state:running}
+.lucky-no{display:block;font:italic 500 13px/1 var(--serif);letter-spacing:.18em;color:#e8c68f}
+.lucky-name{display:block;margin:10px 0 3px;font:500 clamp(30px,2.9vw,38px)/1.16 var(--song);letter-spacing:.07em;color:#fff1d6;text-shadow:0 2px 14px #15080988}
+.lucky-en{display:block;font:italic 500 15px/1.25 var(--serif);letter-spacing:.03em;color:#e6bd8a}
+.lucky-note{margin-top:12px;padding-top:11px;border-top:1px solid #e4c6a02d;font:400 12.5px/1.78 var(--song);letter-spacing:.02em;color:#e6d0b8;text-align:left;text-shadow:none}
+.lucky-actions{display:flex;align-items:center;gap:8px}
+#lucky-open{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:36px;border-radius:99px;border:1px solid #ebcd9a;background:linear-gradient(120deg,#f2d8ab,#fff0cf 45%,#e4c189);color:#432625;font-size:12.5px;letter-spacing:.1em;box-shadow:0 3px 12px #150a0c55,inset 0 1px 0 #fff8e8;transition:transform .2s,background .2s}
+#lucky-open:hover:not(:disabled){transform:translateY(-1px);background:linear-gradient(120deg,#f8e0b6,#fff4d8 45%,#eccb95)}
+#lucky-open i{width:16px;height:16px}
+#lucky-again{min-height:36px;padding:0 13px;border-radius:99px;border:1px solid #e4c6a055;color:#f1dab8;font-size:12.5px;letter-spacing:.06em;white-space:nowrap;transition:background .2s,color .2s}
+#lucky-again:hover{background:#ead4ac16;color:#fff1d8}
+.lucky-stage.landed{animation:lucky-land .5s cubic-bezier(.2,.9,.3,1.15)}
+.lucky-stage.rolling .lucky-name{animation:lucky-shiver .09s linear infinite alternate;opacity:.88}
+.lucky-stage.rolling .lucky-no{opacity:.7}
+@keyframes lucky-land{0%{transform:scale(.955);filter:brightness(1.35)}55%{transform:scale(1.018);filter:brightness(1.08)}100%{transform:scale(1);filter:brightness(1)}}
+@keyframes lucky-shiver{from{transform:translateY(-1.5px)}to{transform:translateY(1.5px)}}
+@media(max-aspect-ratio:9499/10000){#lucky-draw{top:57px}}
+@media(max-width:380px){#lucky-again{padding:0 10px;font-size:12px}#lucky-open{gap:7px;font-size:12px}}
+@media(max-width:350px){#lucky-button span{display:none}}
+@media(prefers-reduced-motion:reduce){:root:not(.motion-running) .lucky-stage.landed,:root:not(.motion-running) .lucky-stage.rolling .lucky-name{animation:none}}

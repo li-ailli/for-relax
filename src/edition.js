@@ -10,6 +10,8 @@ export const chapters=Array.from({length:faceOrder.length/2},(_,i)=>({
   leaves:faceOrder.slice(i*2,i*2+2)
 }));
 export const chapterLabel=index=>String(index*2).padStart(2,'0');
+// Card i is printed on the face whose content index is i+2; find the spread holding it.
+export const cardChapter=index=>Math.floor(faceOrder.indexOf(index+2)/2);
 export const tabLabel=number=>String(number).padStart(2,'0');
 export const lastSpread=chapters.length-1;
 export const backSheet=chapters.length;

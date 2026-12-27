@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {lastSpread,sheetCount,faceOrder,backSheet,chapterLabel} from './edition.js';
+import {lastSpread,sheetCount,faceOrder,backSheet,chapterLabel,cardChapter} from './edition.js';
+import {createLuckyDraw} from './lucky-drink.js';
 import {makeWeather} from './weather.js';
 import {KitchenScene} from './scene.js';
 import {Spring,clamp,leafAngle,heightAtHinge,hingeX} from './bend.js';
@@ -13,7 +14,7 @@ import {canvas as paperCanvas} from './art.js';
 const $=s=>document.querySelector(s);
 const kitchen=$('#kitchen'),canvas=$('#stage'),hint=$('#hint'),tray=$('#tray'),edits=$('#edits'),status=$('#status');
 const reduced=matchMedia('(prefers-reduced-motion: reduce)');
-let scene,faces,noteEditor,memoryReader,frame=0,lastTime=0,gesture=null,selected=null,category='all',notice='',noticeTimer;
+let scene,faces,noteEditor,memoryReader,luckyDraw,frame=0,lastTime=0,gesture=null,selected=null,category='all',notice='',noticeTimer;
 let mode='turn',spread=0,opened=false,fanned=false,mobileSide=-1,swiped=false,timers=[];
 const springs=Object.fromEntries(Object.entries({light:[1,10],zoom:[1,14],yaw:[0,11],pitch:[0,11],panX:[0,13],panY:[0,13],fan:[0,11],stick:[0,13],side:[-1,13],whole:[0,13]}).map(([k,v])=>[k,new Spring(...v)]));
 const sheets=Array.from({length:sheetCount},()=>new Spring(0,13)),history=[];
@@ -404,15 +405,17 @@ function keys(e){
   if(e.key==='Delete'&&selected){e.preventDefault();edit('remove')}
 }
 function closeMenus(restoreFocus=false){
-  for(const [panelId,triggerId] of [['#contents','#contents-button'],['#view-options','#view-menu']]){
+  for(const [panelId,triggerId] of [['#contents','#contents-button'],['#lucky-draw','#lucky-button'],['#view-options','#view-menu']]){
     const panel=$(panelId),trigger=$(triggerId);
     if(restoreFocus&&!panel.hidden&&panel.contains(document.activeElement))trigger.focus();
+    if(panelId==='#lucky-draw'&&!panel.hidden)luckyDraw?.pause();
     panel.hidden=true;trigger.setAttribute('aria-expanded','false');
   }
 }
 function toggleMenu(panelId,triggerId){
   const show=$(panelId).hidden;
   closeMenus();$(panelId).hidden=!show;$(triggerId).setAttribute('aria-expanded',String(show));
+  if(show&&panelId==='#lucky-draw')luckyDraw?.reveal();
 }
 function openChapter(index){
   closeMenus();
@@ -449,8 +452,10 @@ function setupDesk(){
   $('#open-book').onclick=()=>openChapter(0);
   $('#inspect').onclick=()=>{const source=featuredMemory();if(source)memoryReader.open(source)};
   $('#contents-button').onclick=()=>toggleMenu('#contents','#contents-button');
+  $('#lucky-button').onclick=()=>toggleMenu('#lucky-draw','#lucky-button');
+  luckyDraw=createLuckyDraw({onOpen:index=>openChapter(cardChapter(index)),onAnnounce:announce});
   $('#view-menu').onclick=()=>toggleMenu('#view-options','#view-menu');
-  $('[data-dismiss="contents"]').onclick=()=>closeMenus(true);
+  for(const button of document.querySelectorAll('[data-dismiss]'))button.onclick=()=>closeMenus(true);
   $('#view-options').onclick=e=>{const button=e.target.closest('[data-action]');if(!button)return;action(button.dataset.action);
     if(['front','close'].includes(button.dataset.action))closeMenus(true)};
   $('#lights').onclick=()=>{
@@ -459,7 +464,7 @@ function setupDesk(){
     $('#lights').setAttribute('aria-pressed',String(lit));$('#lights').setAttribute('aria-label',lit?'暖灯已点亮，切换到夜间模式':'夜间模式，点亮暖灯');$('#lights').title=lit?'暖灯 · 点击切换夜间模式':'夜间模式 · 点击点亮暖灯';kitchen.classList.toggle('lit',lit);invalidate();
   };
   document.addEventListener('pointerdown',e=>{
-    if(!e.target.closest('.popover,#view-menu,#contents-button'))closeMenus();
+    if(!e.target.closest('.popover,#view-menu,#contents-button,#lucky-button'))closeMenus();
   },true);
 }
 async function boot(){
